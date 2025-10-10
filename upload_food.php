@@ -13,7 +13,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt = $pdo->prepare("INSERT INTO food_details (restaurant_id, food_type, quantity, location, latitude, longitude) VALUES (?, ?, ?, ?, ?, ?)");
     $stmt->execute([$restaurant_id, $food_type, $quantity, $location, $latitude, $longitude]);
 
-    header("Location: ../dashboard.php?success=" . urlencode("Food uploaded successfully!"));
+    header("Location: dashboard.php?success=" . urlencode("Food uploaded successfully!"));
     exit;
 }
+
 ?>
