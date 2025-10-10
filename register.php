@@ -18,6 +18,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $stmt = $pdo->prepare("INSERT INTO users (username, password, role) VALUES (?, ?, ?)");
     $stmt->execute([$username, $password, $role]);
 
-    header("Location: ../index.php");
+    header("Location: index.php");
 }
+
 ?>
