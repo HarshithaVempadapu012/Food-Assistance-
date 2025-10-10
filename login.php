@@ -5,9 +5,9 @@ require_once "config.php";
 // Redirect if already logged in
 if (isset($_SESSION["user_id"])) {
     if ($_SESSION["role"] === "restaurant") {
-        header("Location: ../dashboard.php");
+        header("Location: dashboard.php");
     } else {
-        header("Location: ../food_map.php");
+        header("Location: food_map.php");
     }
     exit;
 }
@@ -19,7 +19,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Basic input validation
     if (empty($username) || empty($password)) {
         // Redirect back to login page with an error
-        header("Location: ../index.html?error=" . urlencode("Please enter both username and password."));
+        header("Location: index.html?error=" . urlencode("Please enter both username and password."));
         exit;
     }
 
@@ -38,24 +38,25 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
             // Redirect based on role
             if ($user["role"] === "restaurant") {
-                header("Location: ../dashboard.php");
+                header("Location: dashboard.php");
             } else {
-                header("Location: ../food_map.php");
+                header("Location: food_map.php");
             }
             exit;
         } else {
             // Redirect back with error
-            header("Location: ../index.html?error=" . urlencode("Invalid username or password."));
+            header("Location: index.html?error=" . urlencode("Invalid username or password."));
             exit;
         }
     } catch (PDOException $e) {
         // Redirect back with database error
-        header("Location: ../index.html?error=" . urlencode("Database error: " . $e->getMessage()));
+        header("Location: index.html?error=" . urlencode("Database error: " . $e->getMessage()));
         exit;
     }
 } else {
     // If accessed directly, redirect to login page
-    header("Location: ../index.html");
+    header("Location: index.html");
     exit;
 }
+
 ?>
