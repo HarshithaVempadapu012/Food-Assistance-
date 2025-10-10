@@ -25,7 +25,7 @@
         <?php endif; ?>
 
         <!-- Login Form -->
-        <form action="php/login.php" method="POST" class="space-y-6">
+        <form action="login.php" method="POST" class="space-y-6">
             <div>
                 <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
                 <input type="text" id="username" name="username"
@@ -49,5 +49,6 @@
         </p>
     </div>
 </body>
+
 
 </html>
