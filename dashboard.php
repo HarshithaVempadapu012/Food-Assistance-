@@ -34,7 +34,7 @@ if (isset($_GET["mark_collected"])) {
     <div class="max-w-4xl mx-auto mt-10 p-6 bg-white rounded-lg shadow-md">
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-3xl font-bold text-gray-800">Restaurant Dashboard</h1>
-            <a href="php/logout.php"
+            <a href="logout.php"
                 class="bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition">Logout</a>
         </div>
         <p class="mb-4 text-gray-600">Welcome, <?php echo htmlspecialchars($_SESSION["username"]); ?>!</p>
@@ -49,7 +49,7 @@ if (isset($_GET["mark_collected"])) {
         <!-- Upload Food Form -->
         <div class="mb-10">
             <h2 class="text-xl font-semibold text-gray-700 mb-4">Upload Surplus Food</h2>
-            <form action="php/upload_food.php" method="POST" class="space-y-4">
+            <form action="upload_food.php" method="POST" class="space-y-4">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
                         <label for="food_type" class="block text-sm font-medium text-gray-700">Food Type:</label>
@@ -136,5 +136,6 @@ if (isset($_GET["mark_collected"])) {
         </div>
     </div>
 </body>
+
 
 </html>
